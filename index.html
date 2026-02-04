@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Izma</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Poppins,system-ui;
+background:#000;
+color:#5a3b1f;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:20px;
+padding:20px;
+text-align:center;
+transition:opacity .8s,transform .8s;
+}
+
+.hidden{opacity:0;pointer-events:none;transform:scale(.9)}
+
+h1.big{
+font-size:2.6rem;
+font-weight:800;
+animation:rainbow 3s linear infinite;
+}
+
+@keyframes rainbow{
+0%{color:red}
+20%{color:orange}
+40%{color:yellow}
+60%{color:lime}
+80%{color:cyan}
+100%{color:magenta}
+}
+
+h2{font-size:1.5rem;color:#3b2a1a}
+
+button{
+background:#caa6ff;
+border:none;
+padding:14px 28px;
+border-radius:40px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+button:active{transform:scale(.95)}
+
+.hearts span{
+position:absolute;
+font-size:20px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-600px);opacity:0}
+}
+
+.firework{
+position:absolute;
+width:6px;height:6px;
+border-radius:50%;
+pointer-events:none;
+animation:boom .8s ease-out forwards;
+}
+
+@keyframes boom{
+to{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+
+.note{
+background:#fff;
+color:#2a1a0f;
+border-radius:20px;
+padding:20px;
+max-height:70vh;
+overflow-y:auto;
+width:100%;
+max-width:480px;
+font-size:1rem;
+}
+
+input{
+padding:12px;
+border-radius:25px;
+border:1px solid #ddd;
+font-size:1rem;
+width:70%;
+text-align:center;
+}
+
+.celebrate{
+font-size:1.3rem;
+animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="s1">
+<h1 class="big">IZMAAAAAA</h1>
+<h2>Do you love me</h2>
+<button onclick="noFlow()">No</button>
+<button onclick="yesLove()">Yes</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen hidden" id="s2">
+<h2 id="noText">Think again</h2>
+<button id="noBtn">No</button>
+<button onclick="yesLove()">Yes</button>
+</div>
+
+<!-- SCREEN LOVE -->
+<div class="screen hidden" id="love">
+<h2>hehe i knew it 😋😋</h2>
+<h1 class="big">I LOVE YOU</h1>
+</div>
+
+<!-- QUIZ -->
+<div class="screen hidden" id="quiz">
+<h2 id="qText">My name</h2>
+<input id="answer">
+<button onclick="checkAns()">Submit</button>
+</div>
+
+<!-- CELEBRATE -->
+<div class="screen hidden" id="celebrate">
+<div class="celebrate">
+YOU ARE THE GREATEST  
+BRAVE GIRL  
+STRONG GIRL  
+I LOVE YOU  
+</div>
+<button onclick="showNote()">Next</button>
+</div>
+
+<!-- NOTE -->
+<div class="screen hidden" id="note">
+<h1 class="big">For You</h1>
+<div class="note">
+Hey izma usman here  
+
+As always small gift for you  
+
+But the love for you in my heart is many time bigger than this  
+
+You really great hg im really thankful i got you in my life  
+
+I really enjoy talking with sending reels to you and some time annoying you  
+
+And i hope your headache fixes soon and i hope you pass and get good grades in all your exams ameen  
+
+Your friend usman  
+I hope this friendship last forever  
+</div>
+</div>
+
+<script>
+
+let stage=0
+let noCount=0
+
+const s1=document.getElementById("s1")
+const s2=document.getElementById("s2")
+const love=document.getElementById("love")
+const quiz=document.getElementById("quiz")
+const celebrate=document.getElementById("celebrate")
+const note=document.getElementById("note")
+
+const noBtn=document.getElementById("noBtn")
+const noText=document.getElementById("noText")
+
+function hideAll(){
+document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"))
+}
+
+function noFlow(){
+hideAll()
+s2.classList.remove("hidden")
+noCount++
+if(noCount==1)noText.innerText="Think again"
+if(noCount==2)noText.innerText="Ek bar or soch looo"
+if(noCount>=3){
+noText.innerText="Aisaa to naa karooo janeman"
+noBtn.onmouseenter=moveNo
+noBtn.ontouchstart=moveNo
+}
+}
+
+function moveNo(){
+noBtn.style.position="absolute"
+noBtn.style.left=Math.random()*70+"%"
+noBtn.style.top=Math.random()*70+"%"
+}
+
+function yesLove(){
+hideAll()
+love.classList.remove("hidden")
+setTimeout(()=>{
+hideAll()
+quiz.classList.remove("hidden")
+},2500)
+}
+
+const questions=[
+{q:"My name",a:"usman ghani"},
+{q:"My height",a:"6"},
+{q:"How old am i now",a:"17"},
+{q:"What was the thing i showed you by sharing a pic",a:"toffee"}
+]
+
+let qi=0
+
+const qText=document.getElementById("qText")
+const answer=document.getElementById("answer")
+
+function loadQ(){
+qText.innerText=questions[qi].q
+answer.value=""
+}
+
+loadQ()
+
+function checkAns(){
+let val=answer.value.toLowerCase().trim()
+if(val==questions[qi].a){
+qi++
+if(qi>=questions.length){
+hideAll()
+celebrate.classList.remove("hidden")
+}else loadQ()
+}else{
+alert("hmm you dint know this im making it harder for you now")
+qi=0
+loadQ()
+}
+}
+
+function showNote(){
+hideAll()
+note.classList.remove("hidden")
+}
+
+document.body.addEventListener("click",e=>{
+for(let i=0;i<25;i++){
+let f=document.createElement("div")
+f.className="firework"
+f.style.left=e.clientX+"px"
+f.style.top=e.clientY+"px"
+f.style.background=`hsl(${Math.random()*360},100%,60%)`
+f.style.setProperty("--x",(Math.random()*300-150)+"px")
+f.style.setProperty("--y",(Math.random()*300-150)+"px")
+document.body.appendChild(f)
+setTimeout(()=>f.remove(),800)
+}
+})
+
+</script>
+</body>
+</html>
